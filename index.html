@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun 🌹</title>
+    <link rel="stylesheet" href="main.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg" />
+    </audio>
+    <button class="music-btn" id="music-toggle" title="Toggle Music">
+        <svg id="music-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+        </svg>
+        <svg id="music-icon-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <line x1="1" y1="1" x2="23" y2="23" />
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+        </svg>
+    </button>
+
+    <!-- MUSIC MENU -->
+    <div id="music-menu" class="music-menu hidden">
+        <div class="music-menu-header">
+            <h4>Pilih Lagu</h4>
+            <button id="music-menu-close">✕</button>
+        </div>
+        <div class="music-menu-list">
+            <div class="music-option" data-src="script/Aku Milikmu - Dewa 19 (Lyrics Video).mp3">🎵 Aku Milikmu - Dewa 19</div>
+            <div class="music-option" data-src="script/Chrisye - Untukku (Official Music Video) [n6TmzCGSKgY].mp3">🎵 Untukku - Chrisye</div>
+            <div class="music-option" data-src="script/Nadhif Basalamah - kota ini tak sama tanpamu (Official Lyric Video).mp3">🎵 kota ini tak sama tanpamu</div>
+            <div class="music-option" data-src="script/Perunggu - Ini Abadi (Video Lirik).mp3">🎵 Ini Abadi - Perunggu</div>
+            <div class="music-option" data-src="script/Sal Priadi & Nadin Amizah - Amin Paling Serius (Official Audio) [ZRMDxjRdJV8].mp3">🎵 Amin Paling Serius</div>
+        </div>
+        <button id="music-menu-playpause" class="music-menu-btn">⏯ Play / Pause</button>
+    </div>
+
+    <!-- ==============================
+         PAGE 1: ENVELOPE
+    =============================== -->
+    <section class="page active" id="page-1">
+        <div class="floating-petals" id="petals-container"></div>
+        <div class="page-content center-content">
+            <p class="tagline">Untuk kamu yang spesial...</p>
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap" id="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+
+                    <div class="envelope-letter" id="envelope-letter">
+                        <div class="halo-container">
+                            <div class="halo"></div>
+                        </div>
+                        <div class="wings-container">
+                            <div class="wing wing-left"></div>
+                            <div class="wing wing-right"></div>
+                        </div>
+                        <div class="letter-content hbd-layout">
+                            <h1 class="letter-title-hbd">Happy<br />Birthday aivi</h1>
+                            <div class="hbd-underline">
+                                <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+                                    <path d="M0,10 Q50,0 100,10" stroke="var(--crimson)" stroke-width="2"
+                                        fill="none" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="wax-seal-letter"></div>
+                    </div>
+                    <div class="envelope-bottom"></div>
+                </div>
+
+                <!-- Pop Out Effects -->
+                <div class="pop-out-container">
+                    <!-- Left Side -->
+                    <div class="pop-item pop-flower flower-1">🌸</div>
+                    <div class="pop-item pop-flower flower-2">🌺</div>
+                    <div class="pop-item pop-photo photo-left ripped-heart">
+                        <div class="photo-inner">
+                            <img src="script/pandu13.jpeg" alt="Pandu 13" id="hero-img-1" />
+                        </div>
+                    </div>
+                    <div class="pop-item pop-photo photo-left-2 ripped-heart">
+                        <div class="photo-inner">
+                            <img src="script/pandu18.jpeg" alt="Pandu 18" id="hero-img-2" />
+                        </div>
+                    </div>
+                    <div class="pop-item pop-photo photo-left-3 ripped-heart">
+                        <div class="photo-inner">
+                            <img src="script/pandu21.jpeg" alt="Pandu 21" id="hero-img-6" />
+                        </div>
+                    </div>
+                    <div class="pop-item pop-butterfly butterfly-1">
+                        <div class="butterfly-wing bw-left">🦋</div>
+                    </div>
+
+                    <!-- Right Side -->
+                    <div class="pop-item pop-flower flower-3">🌸</div>
+                    <div class="pop-item pop-flower flower-4">🌺</div>
+
+                    <!-- 4 Polaroids Right -->
+                    <div class="pop-item pop-photo polaroid pol-1">
+                        <div class="photo-inner">
+                            <img src="script/pandu23.jpeg" alt="Pandu 23" id="hero-img-3" />
+                        </div>
+                    </div>
+                    <div class="pop-item pop-photo polaroid pol-2">
+                        <div class="photo-inner">
+                            <img src="script/pandu24.jpeg" alt="Pandu 24" id="hero-img-4" />
+                        </div>
+                    </div>
+                    <div class="pop-item pop-photo polaroid pol-3">
+                        <div class="photo-inner">
+                            <img src="script/pandu25.jpeg" alt="Pandu 25" id="hero-img-5" />
+                        </div>
+                    </div>
+                    <div class="pop-item pop-photo polaroid pol-4">
+                        <div class="photo-inner">
+                            <img src="script/pandu26.jpeg" alt="Pandu 26" id="hero-img-7" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="click-hint" id="click-hint" style="display:none;"></p>
+            <button class="btn-primary hidden" id="btn-surprise">Buka Kejutan 🎁</button>
+        </div>
+    </section>
+
+    <!-- ==============================
+         PAGE 2: MEMORY CHOICE
+    =============================== -->
+    <section class="page" id="page-2">
+        <div class="page-content">
+            <div class="page-header">
+                <p class="page-eyebrow">Kenangan kita</p>
+                <h2 class="page-title">Pilih Kenangan Kita</h2>
+                <div class="title-divider">
+                    <span></span>
+                    <span class="diamond">♦</span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <!-- Journey Card -->
+                <div class="memory-card" data-page="page-3">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="6" width="20" height="15" rx="2" />
+                            <path d="M17 2l5 4H2l5-4z" />
+                            <circle cx="12" cy="13" r="3" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Journey</h3>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <!-- Moment Card -->
+                <div class="memory-card featured" data-page="page-4">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Moment</h3>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <!-- Game Card -->
+                <div class="memory-card" data-page="page-6">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Game</h3>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <!-- Nada yang Tertinggal Card -->
+                <div class="memory-card" data-page="page-5">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                            <path d="M9 9s3-2 12-2" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Nada yang tertinggal</h3>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <!-- Makanan & Minuman Favorit Card -->
+                <div class="memory-card" data-page="page-7">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8h1a4 4 0 010 8h-1" />
+                            <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
+                            <line x1="6" y1="1" x2="6" y2="4" />
+                            <line x1="10" y1="1" x2="10" y2="4" />
+                            <line x1="14" y1="1" x2="14" y2="4" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Makanan Kesukaan</h3>
+                    <span class="card-arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         PAGE 3: JOURNEY / GALLERY
+    =============================== -->
+    <section class="page" id="page-3">
+        <div class="page-content scrapbook-layout">
+            <button class="btn-back scrap-back" data-page="page-2">← Kembali</button>
+            <div class="scrapbook-container">
+
+                <!-- Background Checkers -->
+                <div class="scrap-bg-checkers"></div>
+
+                <div class="scrap-text-top">\\ 30-04-2010</div>
+
+                <!-- Polaroids -->
+                <div class="scrap-item scrap-pol pol-main">
+                    <div class="pol-photo img-red-girl"></div>
+                    <div class="scrap-star red-star star-pol-main"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <div class="scrap-item scrap-pol pol-sunset">
+                    <div class="pol-photo img-orange"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <div class="scrap-item scrap-pol pol-sweet">
+                    <div class="pol-photo img-orange"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <div class="scrap-item scrap-pol pol-soho">
+                    <div class="pol-photo img-orange-girl"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Film Strip -> Polaroid -->
+                <div class="scrap-item scrap-pol pos-film">
+                    <div class="pol-photo img-red-girl-close"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Oval Frame -> Polaroid -->
+                <div class="scrap-item scrap-pol pos-oval">
+                    <div class="pol-photo img-portrait"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Cassette -->
+                <div class="scrap-item scrap-cassette">
+                    <div class="cassette-bg">
+                        <div class="cassette-label">
+                            <div class="cassette-top-text">♪ NADA YANG TERTINGGAL</div>
+                            <div class="cassette-wheels">
+                                <div class="wheel">
+                                    <div class="spokes"></div>
+                                </div>
+                                <div class="cassette-window"></div>
+                                <div class="wheel">
+                                    <div class="spokes"></div>
+                                </div>
+                            </div>
+                            <div class="cassette-bottom-text">BLACKWOOD</div>
+                        </div>
+                    </div>
+                    <div class="scrap-star yellow-star star-cassette"></div>
+                </div>
+
+                <!-- Ticket -->
+                <div class="scrap-item scrap-ticket">
+                    <div class="ticket-inner">
+                        <div class="ticket-text">AROUND<br />THE<br />WORLD</div>
+                    </div>
+                    <div class="ticket-hole left"></div>
+                    <div class="ticket-hole right"></div>
+                    <div class="scrap-star yellow-star star-ticket"></div>
+                </div>
+
+                <!-- Money -->
+                <div class="scrap-item scrap-money">
+                    <div class="money-stack bottom"></div>
+                    <div class="money-stack middle"></div>
+                    <div class="money-bill">
+                        <div class="money-inner">
+                            <div class="money-corner tl">20</div>
+                            <div class="money-corner tr">20</div>
+                            <div class="money-center">DOLLARS</div>
+                            <div class="money-corner bl">20</div>
+                            <div class="money-corner br">20</div>
+                        </div>
+                    </div>
+                    <div class="scrap-orange-slice slice-money"></div>
+                </div>
+
+                <!-- Airplane -->
+                <div class="scrap-item scrap-airplane">
+                    <div class="plane-body">
+                        <div class="plane-wing-top"></div>
+                        <div class="plane-wing-bottom"></div>
+                        <div class="plane-tail"></div>
+                        <div class="plane-window"></div>
+                    </div>
+                </div>
+
+                <!-- Clock -->
+                <div class="scrap-item scrap-clock">
+                    <div class="clock-outer">
+                        <div class="clock-inner">
+                            <div class="clock-numbers">
+                                <span class="n12">12</span>
+                                <span class="n3">3</span>
+                                <span class="n6">6</span>
+                                <span class="n9">9</span>
+                            </div>
+                            <div class="clock-center"></div>
+                            <div class="clock-hand hand-hour"></div>
+                            <div class="clock-hand hand-min"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elements around bottom -->
+                <div class="scrap-item scrap-rose">🌹</div>
+                <div class="scrap-item scrap-pol pos-cut">
+                    <div class="pol-photo img-red-girl-peeking"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Orange CD / Card -> Polaroid -->
+                <div class="scrap-item scrap-pol pos-card">
+                    <div class="pol-photo img-orange-guy"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Trust Sticker -->
+                <div class="scrap-item scrap-trust-sticker">
+                    in trees<br />we trust
+                </div>
+
+                <!-- Fish Sticker -->
+                <div class="scrap-item scrap-fish-sticker">
+                    <div class="fish-body">
+                        <div class="fish-eye"></div>
+                        <div class="fish-fin top"></div>
+                        <div class="fish-fin bottom"></div>
+                        <div class="fish-tail"></div>
+                    </div>
+                </div>
+
+                <!-- Green TAP TO... Sticker -->
+                <div class="scrap-item scrap-tap-sticker">TAP TO OPEN</div>
+
+                <!-- Main Girl Photo -> Polaroid -->
+                <div class="scrap-item scrap-pol pos-main-girl">
+                    <div class="pol-photo img-main-girl"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Second Girl Photo -> Polaroid -->
+                <div class="scrap-item scrap-pol pos-second-girl">
+                    <div class="pol-photo img-second-girl"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Tree Ripened Lemon -->
+                <div class="scrap-item scrap-lemon-sticker">
+                    <span>Tree<br />Ripened<br /><small>brand</small></span>
+                </div>
+
+                <!-- Photobooth Strip -> Polaroid -->
+                <div class="scrap-item scrap-pol pos-pb">
+                    <div class="pol-photo img-pb-1"></div>
+                    <div class="scrap-coca-cola coca-pol-main">
+                        <div class="coca-cola-text">Coca-Cola</div>
+                    </div>
+                </div>
+
+                <!-- Peach Sticker -->
+                <div class="scrap-item scrap-peach-sticker">
+                    <div class="peach-inner">🍑</div>
+                </div>
+
+                <!-- Pepsi Sticker -->
+                <div class="scrap-item scrap-pepsi-sticker">
+                    <div class="pepsi-top"></div>
+                    <div class="pepsi-white"><span class="pepsi-text">Pepsi</span></div>
+                    <div class="pepsi-bottom"></div>
+                </div>
+
+                <!-- White Flower -->
+                <div class="scrap-item scrap-white-flower">
+                    <div class="w-petal p1"></div>
+                    <div class="w-petal p2"></div>
+                    <div class="w-petal p3"></div>
+                    <div class="w-petal p4"></div>
+                    <div class="w-petal p5"></div>
+                    <div class="w-center"></div>
+                </div>
+
+                <!-- Blue Ribbon -->
+                <div class="scrap-item scrap-blue-ribbon">
+                    <div class="b-bow left"></div>
+                    <div class="b-bow right"></div>
+                    <div class="b-center"></div>
+                    <div class="b-tail left"></div>
+                    <div class="b-tail right"></div>
+                </div>
+
+                <div class="scrap-star yellow-star star-bottom-right"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         PAGE 4: MOMENT
+    =============================== -->
+    <section class="page" id="page-4">
+        <div class="page-content moment-scallop-layout">
+            <div class="moment-scene">
+                <button class="btn-back btn-tap-back" data-page="page-2">TAP TO BACK</button>
+                <!-- Single Large Photo -->
+                <div class="moment-single-photo">
+                    <div class="gold-frame-container">
+                        <div class="gold-frame">
+                            <div class="moment-photo moment-photo-large img-moment-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center text card with zigzag edges -->
+                <div class="zigzag-card">
+                    <div class="zigzag-edge zigzag-top"></div>
+                    <div class="zigzag-body">
+                        <div class="zigzag-content">
+                            <div class="my-love-header">
+                                <div class="flower-sketch left"></div>
+                                <div class="my-love-title">My Love</div>
+                                <div class="flower-sketch right"></div>
+                            </div>
+                            <div class="zigzag-text">
+                                <span class="typing-text">Happy Birthday! you make<br />
+                                    I just want you to know how special you are to me. You bring so much happiness
+                                    into my life, and I'm really grateful to have you by my side.<br />
+                                    On your special day, I wish you all the happiness, success, and love that you
+                                    truly deserve. I hope this year brings you closer to your dreams and fills your
+                                    days with beautiful moments.<br />
+                                    Thank you for being you, for caring, for making me smile even on my worst days.
+                                    I'm lucky to have you.<br />
+                                    Once again, happy birthday. I hope today is as amazing as you are. 🎂✨</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="zigzag-edge zigzag-bottom"></div>
+                </div>
+
+                <!-- Extra floating decorations -->
+                <div class="moment-extra-item m-flower-1">🌸</div>
+                <div class="moment-extra-item m-flower-2">🌺</div>
+                <div class="moment-extra-item m-sparkle-1">✨</div>
+                <div class="moment-extra-item m-sparkle-2">✨</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         PAGE 5: NADA YANG TERTINGGAL
+    =============================== -->
+    <section class="page" id="page-5">
+        <div class="page-content playlist-layout">
+            <button class="btn-back btn-overlay-back" data-page="page-2" style="z-index: 100;">← Kembali</button>
+            <div class="scene page5-scene">
+
+                <!-- Surat Persegi keluar dari lubang atas -->
+                <div class="p5-slot-wrapper">
+                    
+                    <!-- Lubang / Slot (di atas, menutupi surat) -->
+                    <div class="p5-slot">
+                        <div class="p5-slot-opening"></div>
+                        <div class="p5-slot-body"></div>
+                    </div>
+
+                    <!-- Surat (turun ke bawah) -->
+                    <div class="p5-letter" id="p5-letter">
+                        <div class="p5-letter-inner">
+                            <div class="p5-letter-seal">✦</div>
+                            <h2 class="p5-letter-title">Untukmu</h2>
+                            <div class="p5-letter-divider"></div>
+                            <div class="p5-letter-content">
+                                Happybirthday Sayang🤍🎂🎁<br><br>
+                                Hari ini bukan cuma tentang kamu bertambah usia, tapi tentang betapa berartinya kamu buat aku.<br><br>
+                                Aku bersyukur banget bisa kenal ama kamu, bisa hadir di bagian cerita hidup kamu, dan jadi salah satu orang yg rayain ulang tahun kamu hari ini.<br><br>
+                                Di umur kamu yang sekarang, semoga semua hal baik selalu datang ke kamu. Semoga kamu selalu sehat, bahagia, dan dikelilingi orang-orang yang tulus, dan semua impian kamu bisa tercapai satu per satu.<br><br>
+                                Semoga hubungan kita juga terus tumbuh jadi lebih baik dan lebih saling ngerti ke depannya, aamiin.<br><br>
+                                Sekali lagi, selamat ulang tahun, cintacuuu sayangacuu semoga hari ini dan seterusnnya kamu penuh senyuman, tawa, dan semua hal yang kamu suka. I love you, today, tomorrow, and always🤍<br><br>
+                                Di hari-hari sebelumnya sekarang dan selanjutnya ku doakan Semoga Tuhan selalu menjagamu, selalu menuntunmu, semoga hidupmu bahagia selaluuu i love u
+                            </div>
+                            <div class="p5-letter-footer">♡</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         PAGE 6: GAME BUCIN
+    =============================== -->
+    <section class="page" id="page-6">
+        <div class="page-content game-layout">
+            <button class="btn-back btn-overlay-back" data-page="page-2">← Kembali</button>
+            <div class="catch-game-container">
+                <canvas id="catch-canvas"></canvas>
+                <div id="catch-ui">
+                    <div class="catch-header">
+                        <h3>Tangkap Cintaku 💖</h3>
+                        <div class="catch-stats">
+                            <span class="catch-score">Skor: <strong id="catch-score-val">0</strong></span>
+                            <span class="catch-lives">Nyawa: <strong id="catch-lives-val">❤️❤️❤️</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         PAGE 7: MAKANAN & MINUMAN FAVORIT
+    =============================== -->
+    <section class="page" id="page-7">
+        <div class="page-content playlist-page-layout">
+            <button class="btn-back" data-page="page-2" id="btn-playlist-back">← Kembali</button>
+
+            <!-- Decorative Border -->
+            <div class="pl-border-decor">
+                <div class="pl-corner pl-corner-tl">
+                    <span class="pl-tulip">🍜</span>
+                    <span class="pl-note">♡</span>
+                </div>
+                <div class="pl-corner pl-corner-tr">
+                    <span class="pl-tulip">☕</span>
+                    <span class="pl-note">♡</span>
+                </div>
+                <div class="pl-border-top">
+                    <span class="pl-tulip">🍜</span>
+                    <span class="pl-note">✨</span>
+                    <span class="pl-flower-deco">🌸</span>
+                    <span class="pl-note">✨</span>
+                    <span class="pl-tulip">☕</span>
+                </div>
+            </div>
+
+            <!-- Notice Card -->
+            <div class="pl-notice-card">
+                <div class="pl-notice-badge">🍽️ FAVORITES</div>
+                <p class="pl-notice-text">Makanan & minuman favorit kita! Yang bikin kenyang dan bahagia 😋🤍</p>
+                <div class="pl-readme-btn">yummy ♡</div>
+            </div>
+
+            <!-- ===== MAKANAN SECTION ===== -->
+            <div class="fav-section">
+                <h3 class="fav-section-title">🍜 Makanan Favorit</h3>
+                <div class="fav-grid">
+
+                    <!-- Mie Koclok -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/mie_koclok.png" alt="Mie Koclok" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Mie Koclok</span>
+                            <span class="fav-card-emoji">🍜</span>
+                        </div>
+                    </div>
+
+                    <!-- Bubur -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/bubur.png" alt="Bubur" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Bubur</span>
+                            <span class="fav-card-emoji">🥣</span>
+                        </div>
+                    </div>
+
+                    <!-- Baso -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/baso.png" alt="Baso" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Baso</span>
+                            <span class="fav-card-emoji">🥩</span>
+                        </div>
+                    </div>
+
+                    <!-- Mie Ayam -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/mie_ayam.png" alt="Mie Ayam" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Mie Ayam</span>
+                            <span class="fav-card-emoji">🍝</span>
+                        </div>
+                    </div>
+
+                    <!-- Dimsum Kuah -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/dimsum_kuah.png" alt="Dimsum Kuah" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Dimsum Kuah</span>
+                            <span class="fav-card-emoji">🥟</span>
+                        </div>
+                    </div>
+
+                    <!-- Tahu Baso -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/tahu_baso.png" alt="Tahu Baso" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Tahu Baso</span>
+                            <span class="fav-card-emoji">🫕</span>
+                        </div>
+                    </div>
+
+                    <!-- Mie Instan -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/mie isntan.jpeg" alt="Mie Instan" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Mie Instan 😡</span>
+                            <span class="fav-card-emoji">🔥</span>
+                        </div>
+                    </div>
+
+                </div>
+                <p class="fav-more-text">...dan masih banyak lagi! 🤤</p>
+            </div>
+
+            <!-- ===== MINUMAN SECTION ===== -->
+            <div class="fav-section">
+                <h3 class="fav-section-title">☕ Minuman Favorit</h3>
+                <div class="fav-grid">
+
+                    <!-- Thai Tea -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/tea.jpeg" alt="Thai Tea Idaman" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Thai Tea Idaman</span>
+                            <span class="fav-card-emoji">🧡</span>
+                        </div>
+                    </div>
+
+                    <!-- Matcha -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/macha.jpeg" alt="Matcha" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Matcha</span>
+                            <span class="fav-card-emoji">💚</span>
+                        </div>
+                    </div>
+
+                    <!-- Air Putih Botol Kuning -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/air putih botol kuning.jpeg" alt="Air Putih Botol Kuning" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Air Putih Botol Kuning 🤍</span>
+                            <span class="fav-card-emoji">💧</span>
+                        </div>
+                    </div>
+
+                    <!-- Susu MBG -->
+                    <div class="fav-card">
+                        <div class="fav-card-img">
+                            <img src="script/susu MBG.jpeg" alt="Susu MBG" />
+                        </div>
+                        <div class="fav-card-info">
+                            <span class="fav-card-name">Susu MBG</span>
+                            <span class="fav-card-emoji">🥛</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Bottom Decorations -->
+            <div class="pl-border-bottom">
+                <span class="pl-tulip">🍜</span>
+                <span class="pl-note">♡</span>
+                <span class="pl-flower-deco">🌸</span>
+                <span class="pl-note">♡</span>
+                <span class="pl-tulip">☕</span>
+            </div>
+
+            <audio id="playlist-audio"></audio>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+    <script src="playlist.js"></script>
+    <script src="flower-heart.js"></script>
+</body>
+
+</html>
